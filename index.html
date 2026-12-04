@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineBook — Book Movie Tickets, IMAX &amp; Dolby Atmos Experiences</title>
+  <meta name="description" content="CineBook is a modern cinema ticket booking platform. Discover Now Showing, Upcoming, Popular, and Recommended movies and reserve seats instantly." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Ambient Background Glows -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-red"></div>
+    <div class="ambient-orb orb-purple"></div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand-logo" data-nav="home" aria-label="CineBook Home">
+        <span class="logo-icon" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="cineLogoGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ff1f4b" />
+                <stop offset="100%" stop-color="#8b5cf6" />
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="32" height="32" rx="9" fill="url(#cineLogoGrad)" />
+            <path d="M13.5 11.5L25 18L13.5 24.5V11.5Z" fill="#FFFFFF" />
+            <circle cx="8" cy="10" r="1.5" fill="rgba(255,255,255,0.75)" />
+            <circle cx="8" cy="18" r="1.5" fill="rgba(255,255,255,0.75)" />
+            <circle cx="8" cy="26" r="1.5" fill="rgba(255,255,255,0.75)" />
+          </svg>
+        </span>
+        <span class="logo-text">Cine<span class="gradient-text">Book</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active" data-nav="home">Home</a>
+        <a href="#movies" class="nav-link" data-nav="movies">Movies</a>
+        <a href="#bookings" class="nav-link" data-nav="bookings">
+          My Bookings
+          <span class="nav-badge" id="bookingCountBadge">1</span>
+        </a>
+        <a href="#about" class="nav-link" data-nav="about">About Us</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-gradient nav-auth-btn" id="authTriggerBtn">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          <span id="authBtnLabel">Login / Sign Up</span>
+        </button>
+
+        <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <a href="#home" class="mobile-nav-link active" data-nav="home">Home</a>
+      <a href="#movies" class="mobile-nav-link" data-nav="movies">Movies</a>
+      <a href="#bookings" class="mobile-nav-link" data-nav="bookings">
+        My Bookings
+        <span class="nav-badge mobile-badge" id="mobileBookingBadge">1</span>
+      </a>
+      <a href="#about" class="mobile-nav-link" data-nav="about">About Us</a>
+      <button type="button" class="btn btn-gradient mobile-auth-btn" id="mobileAuthBtn">Login / Sign Up</button>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <!-- ==================== HOME VIEW ==================== -->
+    <section class="view-section active" id="home-view" aria-label="Home">
+      <!-- Hero Banner -->
+      <section class="hero-section">
+        <div class="hero-backdrop" id="heroBackdrop"></div>
+        <div class="hero-overlay"></div>
+
+        <div class="container hero-grid">
+          <!-- Hero Left Column -->
+          <div class="hero-content">
+            <div class="hero-eyebrow">
+              <span class="pulse-dot"></span>
+              <span>IMAX 4K LASER &bull; DOLBY ATMOS CINEMAS</span>
+            </div>
+
+            <h1 class="hero-title">
+              Your Movie Experience <span class="gradient-text">Starts Here</span>
+            </h1>
+
+            <p class="hero-subtitle">
+              Book your favourite movies and enjoy the big screen.
+            </p>
+
+            <!-- Search Movies Bar -->
+            <div class="hero-search-wrapper">
+              <form class="hero-search-bar" id="heroSearchForm" role="search" autocomplete="off">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+                <input
+                  type="search"
+                  id="heroSearchInput"
+                  placeholder="Search movies, genres, or languages..."
+                  aria-label="Search movies"
+                />
+                <button type="button" class="search-clear-btn hidden" id="heroSearchClear" aria-label="Clear search">&times;</button>
+                <button type="submit" class="btn btn-gradient search-submit-btn">Search</button>
+              </form>
+              <div class="search-dropdown hidden" id="heroSearchDropdown" role="listbox" aria-label="Search suggestions"></div>
+            </div>
+
+            <div class="hero-cta-row">
+              <button type="button" class="btn btn-gradient btn-lg" id="exploreMoviesBtn">
+                <span>Explore Movies</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </button>
+              <button type="button" class="btn btn-glass btn-lg" id="heroBookFeaturedBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
+                  <path d="M13 5v2" />
+                  <path d="M13 17v2" />
+                  <path d="M13 11v2" />
+                </svg>
+                <span>Book Featured Film</span>
+              </button>
+            </div>
+
+            <div class="hero-metrics">
+              <div class="metric-item">
+                <strong>120+</strong>
+                <span>IMAX &amp; Atmos Screens</span>
+              </div>
+              <div class="metric-divider"></div>
+              <div class="metric-item">
+                <strong>4K HDR</strong>
+                <span>Laser Projection</span>
+              </div>
+              <div class="metric-divider"></div>
+              <div class="metric-item">
+                <strong>Instant</strong>
+                <span>Digital QR E-Tickets</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Right Column: Featured Movie Banner with Poster -->
+          <div class="hero-featured-col">
+            <div class="featured-banner-card" id="featuredBannerCard">
+              <div class="featured-badge-row">
+                <span class="featured-tag">
+                  <span class="star-icon">&#9733;</span>
+                  FEATURED SPOTLIGHT
+                </span>
+                <span class="featured-rating" id="featuredRating">8.6 / 10</span>
+              </div>
+
+              <div class="featured-banner-inner">
+                <div class="featured-poster-wrap">
+                  <img
+                    id="featuredPosterImg"
+                    src="https://image.tmdb.org/t/p/w500/8b8R8l88Qje9dn9OE8PY05Nxl1X.jpg"
+                    alt="Dune: Part Two Poster"
+                    loading="eager"
+                  />
+                  <span class="poster-format-pill" id="featuredFormatPill">IMAX LASER</span>
+                </div>
+
+                <div class="featured-info">
+                  <span class="featured-kicker" id="featuredKicker">NOW SHOWING &bull; IN CINEMAS</span>
+                  <h2 class="featured-title" id="featuredTitle">Dune: Part Two</h2>
+                  <p class="featured-meta" id="featuredMeta">Sci-Fi / Adventure &bull; English &bull; 2h 46m</p>
+                  <p class="featured-desc" id="featuredDesc">
+                    Paul Atreides unites with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family.
+                  </p>
+
+                  <div class="featured-actions">
+                    <button type="button" class="btn btn-gradient btn-sm" id="featuredBookBtn">Book Tickets</button>
+                    <button type="button" class="btn btn-outline btn-sm" id="featuredDetailsBtn">Movie Info</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="featured-switcher" id="featuredSwitcher" aria-label="Switch featured movie"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Genre Filter Strip -->
+      <div class="container quick-strip-wrap">
+        <div class="quick-genre-strip" id="homeQuickGenres">
+          <span class="strip-label">Quick Browse:</span>
+          <button type="button" class="chip active" data-genre="All">All Movies</button>
+          <button type="button" class="chip" data-genre="Action">Action</button>
+          <button type="button" class="chip" data-genre="Comedy">Comedy</button>
+          <button type="button" class="chip" data-genre="Thriller">Thriller</button>
+          <button type="button" class="chip" data-genre="Romance">Romance</button>
+          <button type="button" class="chip" data-genre="Horror">Horror</button>
+          <button type="button" class="chip" data-genre="Sci-Fi">Sci-Fi</button>
+          <button type="button" class="chip" data-genre="Drama">Drama</button>
+        </div>
+      </div>
+
+      <!-- Section 1: Now Showing -->
+      <section class="movie-section container reveal-section" id="now-showing-section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">IN THEATERS TODAY</span>
+            <h2 class="section-title">Now Showing</h2>
+          </div>
+          <button type="button" class="section-link-btn" data-category-jump="now-showing">
+            View All <span>&rarr;</span>
+          </button>
+        </div>
+        <div class="movie-grid" id="nowShowingGrid"></div>
+      </section>
+
+      <!-- Section 2: Upcoming Movies -->
+      <section class="movie-section container reveal-section" id="upcoming-section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">ADVANCE TICKETS &amp; SPECIAL PREMIERES</span>
+            <h2 class="section-title">Upcoming Movies</h2>
+          </div>
+          <button type="button" class="section-link-btn" data-category-jump="upcoming">
+            View All <span>&rarr;</span>
+          </button>
+        </div>
+        <div class="movie-grid" id="upcomingGrid"></div>
+      </section>
+
+      <!-- Cinema Experience Strip -->
+      <section class="experience-banner container reveal-section" aria-label="Cinema Technologies">
+        <div class="experience-card">
+          <div class="exp-badge">PREMIUM FORMATS</div>
+          <h3>Feel Every Frame on the Big Screen</h3>
+          <p>Choose from dual-laser IMAX auditoriums, 360&deg; Dolby Atmos soundscapes, or heated luxury zero-gravity recliners.</p>
+          <div class="exp-features">
+            <div class="exp-pill">
+              <span class="exp-dot"></span>
+              <span>IMAX Dual 4K Laser</span>
+            </div>
+            <div class="exp-pill">
+              <span class="exp-dot"></span>
+              <span>Dolby Atmos 64-Channel</span>
+            </div>
+            <div class="exp-pill">
+              <span class="exp-dot"></span>
+              <span>VIP Lounge Recliners</span>
+            </div>
+            <div class="exp-pill">
+              <span class="exp-dot"></span>
+              <span>In-Seat Gourmet Dining</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Popular Movies -->
+      <section class="movie-section container reveal-section" id="popular-section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">AUDIENCE FAVORITES</span>
+            <h2 class="section-title">Popular Movies</h2>
+          </div>
+          <button type="button" class="section-link-btn" data-category-jump="popular">
+            View All <span>&rarr;</span>
+          </button>
+        </div>
+        <div class="movie-grid" id="popularGrid"></div>
+      </section>
+
+      <!-- Section 4: Recommended Movies -->
+      <section class="movie-section container reveal-section" id="recommended-section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">CRITICALLY ACCLAIMED PICKS</span>
+            <h2 class="section-title">Recommended Movies</h2>
+          </div>
+          <button type="button" class="section-link-btn" data-category-jump="recommended">
+            View All <span>&rarr;</span>
+          </button>
+        </div>
+        <div class="movie-grid" id="recommendedGrid"></div>
+      </section>
+    </section>
+
+    <!-- ==================== MOVIES CATALOG VIEW ==================== -->
+    <section class="view-section hidden" id="movies-view" aria-label="All Movies">
+      <div class="container page-header">
+        <div>
+          <span class="section-kicker">COMPLETE CINEMA CATALOG</span>
+          <h1 class="page-title">Explore All <span class="gradient-text">Movies</span></h1>
+          <p class="page-subtitle">Browse Now Showing and Upcoming releases across English, Hindi, Kannada, Telugu, and Tamil cinema.</p>
+        </div>
+        <div class="movies-total-pill" id="moviesTotalPill">22 Movies Available</div>
+      </div>
+
+      <div class="container catalog-controls">
+        <!-- Language Filter Pills -->
+        <div class="catalog-tabs" id="catalogLanguageTabs" role="group" aria-label="Filter movies by language">
+          <button type="button" class="tab-btn active" data-lang="All">All Movies</button>
+          <button type="button" class="tab-btn" data-lang="English">English</button>
+          <button type="button" class="tab-btn" data-lang="Hindi">Hindi</button>
+          <button type="button" class="tab-btn" data-lang="Kannada">Kannada</button>
+          <button type="button" class="tab-btn" data-lang="Telugu">Telugu</button>
+          <button type="button" class="tab-btn" data-lang="Tamil">Tamil</button>
+        </div>
+
+        <div class="catalog-filters-row catalog-filters-three">
+          <div class="catalog-search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input type="search" id="catalogSearchInput" placeholder="Search movies by name..." aria-label="Search movies by name" />
+            <button type="button" class="search-clear-btn hidden" id="catalogSearchClear" aria-label="Clear movie search">&times;</button>
+          </div>
+
+          <select id="catalogGenreFilter" class="dark-select" aria-label="Filter by genre">
+            <option value="All">All Genres</option>
+            <option value="Action">Action</option>
+            <option value="Comedy">Comedy</option>
+            <option value="Thriller">Thriller</option>
+            <option value="Romance">Romance</option>
+            <option value="Horror">Horror</option>
+            <option value="Sci-Fi">Sci-Fi</option>
+            <option value="Drama">Drama</option>
+          </select>
+
+          <select id="catalogSortFilter" class="dark-select" aria-label="Sort movies">
+            <option value="featured">Sort: Featured</option>
+            <option value="rating-desc">Sort: Highest IMDb Rating</option>
+            <option value="duration-desc">Sort: Longest Runtime</option>
+            <option value="title-asc">Sort: Title (A-Z)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="catalog-results-meta" id="catalogResultsMeta"></div>
+      </div>
+
+      <!-- Separate Now Showing Section -->
+      <section class="movies-catalog-section container" id="moviesNowShowingSection" aria-label="Now Showing Movies">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">IN CINEMAS NOW</span>
+            <h2 class="section-title">Now Showing</h2>
+          </div>
+          <span class="section-count-pill" id="moviesNowShowingCount">0 Movies</span>
+        </div>
+        <div class="movie-grid" id="moviesNowShowingGrid"></div>
+      </section>
+
+      <!-- Separate Upcoming Movies Section -->
+      <section class="movies-catalog-section container" id="moviesUpcomingSection" aria-label="Upcoming Movies">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">ADVANCE BOOKINGS OPEN</span>
+            <h2 class="section-title">Upcoming Movies</h2>
+          </div>
+          <span class="section-count-pill" id="moviesUpcomingCount">0 Movies</span>
+        </div>
+        <div class="movie-grid" id="moviesUpcomingGrid"></div>
+      </section>
+
+      <!-- Combined Empty State (only when both sections match 0 movies) -->
+      <div class="container hidden" id="moviesEmptyStateWrap">
+        <div class="empty-state">
+          <h3>No matching movies found</h3>
+          <p>Try clearing your search or choosing a different language or genre filter.</p>
+          <button type="button" class="btn btn-gradient" id="resetCatalogFiltersBtn">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MY BOOKINGS VIEW ==================== -->
+    <section class="view-section hidden" id="bookings-view" aria-label="My Bookings">
+      <div class="container page-header">
+        <div>
+          <span class="section-kicker">DIGITAL E-TICKETS &amp; PASSES</span>
+          <h1 class="page-title">My <span class="gradient-text">Bookings</span></h1>
+          <p class="page-subtitle">View your upcoming cinema tickets, seat assignments, and scannable entry passes.</p>
+        </div>
+        <button type="button" class="btn btn-gradient" data-nav="movies">+ Book New Movie</button>
+      </div>
+
+      <div class="container" id="bookingsContainer"></div>
+    </section>
+
+    <!-- ==================== ABOUT US VIEW ==================== -->
+    <section class="view-section hidden" id="about-view" aria-label="About Us">
+      <div class="container page-header">
+        <div>
+          <span class="section-kicker">ABOUT CINEBOOK</span>
+          <h1 class="page-title">Redefining the <span class="gradient-text">Big Screen</span></h1>
+          <p class="page-subtitle">Built for film lovers who demand razor-sharp projection, immersive sound, and effortless seat booking.</p>
+        </div>
+      </div>
+
+      <div class="container about-grid">
+        <div class="about-card">
+          <div class="about-icon">&#127916;</div>
+          <h3>Laser IMAX &amp; 4K HDR</h3>
+          <p>Every auditorium at CineBook partner venues is calibrated for peak contrast, deep blacks, and dazzling color accuracy.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon">&#128266;</div>
+          <h3>Dolby Atmos Sound</h3>
+          <p>Overhead and surround acoustic arrays place every whisper, score crescendo, and explosion seamlessly in 3D space.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon">&#127915;</div>
+          <h3>Zero-Friction Ticketing</h3>
+          <p>Pick your exact recliner, add gourmet snacks, and walk straight to the auditorium with instant QR digital passes.</p>
+        </div>
+      </div>
+
+      <div class="container about-locations">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">FLAGSHIP VENUES</span>
+            <h2 class="section-title">Our Cinema Lounges</h2>
+          </div>
+        </div>
+        <div class="locations-grid">
+          <div class="location-card">
+            <span class="loc-tag">FLAGSHIP IMAX</span>
+            <h4>CineBook IMAX Downtown</h4>
+            <p>180 Grand Metro Boulevard &bull; 14 Screens &bull; Laser IMAX &amp; 4DX</p>
+          </div>
+          <div class="location-card">
+            <span class="loc-tag">LUXURY SUITES</span>
+            <h4>CineBook Luxe Plaza</h4>
+            <p>425 Skyline Avenue &bull; 10 Screens &bull; Heated Recliners &amp; Dine-In</p>
+          </div>
+          <div class="location-card">
+            <span class="loc-tag">ATMOS ARENA</span>
+            <h4>CineBook Atmos Arena</h4>
+            <p>90 West Harbor District &bull; 12 Screens &bull; Dolby Cinema &amp; VIP Bar</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="container about-contact-wrap">
+        <div class="contact-card">
+          <div>
+            <span class="section-kicker">24/7 CONCIERGE</span>
+            <h3>Have a Question or Group Booking Request?</h3>
+            <p>Reach out to our cinema support team for private screenings, corporate events, or ticket assistance.</p>
+          </div>
+          <form class="contact-form" id="aboutContactForm">
+            <div class="form-row">
+              <input type="text" id="contactName" placeholder="Your Name" required />
+              <input type="email" id="contactEmail" placeholder="Email Address" required />
+            </div>
+            <textarea id="contactMessage" rows="3" placeholder="Tell us about your inquiry or private screening..." required></textarea>
+            <button type="submit" class="btn btn-gradient">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="brand-logo" data-nav="home">
+          <span class="logo-icon" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="cineFooterLogoGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ff1f4b" />
+                  <stop offset="100%" stop-color="#8b5cf6" />
+                </linearGradient>
+              </defs>
+              <rect x="2" y="2" width="32" height="32" rx="9" fill="url(#cineFooterLogoGrad)" />
+              <path d="M13.5 11.5L25 18L13.5 24.5V11.5Z" fill="#FFFFFF" />
+            </svg>
+          </span>
+          <span class="logo-text">Cine<span class="gradient-text">Book</span></span>
+        </a>
+        <p>Your premier destination for booking blockbuster films, IMAX screenings, and VIP cinema experiences.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#movies" data-nav="movies">Movies</a>
+        <a href="#bookings" data-nav="bookings">My Bookings</a>
+        <a href="#about" data-nav="about">About Us</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Experiences</h4>
+        <a href="#movies" data-category-jump="now-showing">Now Showing</a>
+        <a href="#movies" data-category-jump="upcoming">Upcoming Releases</a>
+        <a href="#movies" data-category-jump="popular">Popular Hits</a>
+        <a href="#movies" data-category-jump="recommended">Critic Picks</a>
+      </div>
+
+      <div class="footer-col footer-newsletter">
+        <h4>Premiere Alerts</h4>
+        <p>Get notified when advance tickets drop for IMAX blockbusters.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" id="newsletterEmail" placeholder="Enter your email" required aria-label="Email for premiere alerts" />
+          <button type="submit" class="btn btn-gradient btn-sm">Join</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 CineBook Entertainment. All rights reserved.</p>
+      <p>Crafted for cinema lovers &bull; Dolby Atmos &amp; IMAX Ready</p>
+    </div>
+  </footer>
+
+  <!-- ==================== BOOKING MODAL ==================== -->
+  <div class="modal-backdrop hidden" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingMovieTitle">
+    <div class="modal-panel booking-modal-panel">
+      <button type="button" class="modal-close" id="closeBookingModal" aria-label="Close booking dialog">&times;</button>
+
+      <!-- Booking Header -->
+      <div class="booking-movie-header">
+        <img id="bookingPosterImg" src="" alt="" />
+        <div class="booking-movie-info">
+          <span class="booking-step-pill" id="bookingStepPill">STEP 1 OF 3 &bull; SHOWTIME</span>
+          <h2 id="bookingMovieTitle">Movie Title</h2>
+          <p id="bookingMovieMeta">Genre &bull; Language &bull; Duration</p>
+        </div>
+      </div>
+
+      <!-- Step 1: Theater, Date & Showtime -->
+      <div class="booking-step" id="bookingStep1">
+        <div class="booking-field-group">
+          <label>Select Cinema Venue</label>
+          <div class="option-pills" id="theaterOptions"></div>
+        </div>
+
+        <div class="booking-field-group">
+          <label>Select Experience Format</label>
+          <div class="option-pills" id="formatOptions"></div>
+        </div>
+
+        <div class="booking-field-group">
+          <label>Select Date</label>
+          <div class="date-pills" id="dateOptions"></div>
+        </div>
+
+        <div class="booking-field-group">
+          <label>Select Showtime</label>
+          <div class="option-pills" id="timeOptions"></div>
+        </div>
+
+        <div class="modal-footer-actions">
+          <div class="booking-summary-mini">
+            <span id="step1SummaryText">Select venue &amp; showtime</span>
+          </div>
+          <button type="button" class="btn btn-gradient" id="toStep2Btn">Select Seats &rarr;</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Interactive Seat Map -->
+      <div class="booking-step hidden" id="bookingStep2">
+        <div class="cinema-screen-wrap">
+          <div class="cinema-screen"></div>
+          <span>ALL EYES THIS WAY &bull; SCREEN</span>
+        </div>
+
+        <div class="seat-legend">
+          <span><i class="seat-dot available"></i> Available</span>
+          <span><i class="seat-dot selected"></i> Selected</span>
+          <span><i class="seat-dot occupied"></i> Occupied</span>
+          <span><i class="seat-dot vip"></i> VIP Recliner ($22)</span>
+        </div>
+
+        <div class="seat-map-grid" id="seatMapGrid" aria-label="Cinema seat selection grid"></div>
+
+        <div class="modal-footer-actions">
+          <button type="button" class="btn btn-outline" id="backToStep1Btn">&larr; Showtime</button>
+          <div class="booking-summary-mini">
+            <strong id="selectedSeatsLabel">No seats selected</strong>
+            <span id="seatTotalLabel">$0.00</span>
+          </div>
+          <button type="button" class="btn btn-gradient" id="toStep3Btn" disabled>Continue to Payment &rarr;</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Checkout & Confirmation -->
+      <div class="booking-step hidden" id="bookingStep3">
+        <div class="checkout-grid">
+          <div class="checkout-card">
+            <h4>Booking Summary</h4>
+            <div class="checkout-summary-rows" id="checkoutSummaryRows"></div>
+
+            <div class="snack-addon">
+              <label class="checkbox-row">
+                <input type="checkbox" id="snackComboToggle" />
+                <span>Add Large Caramel Popcorn &amp; 2 Drinks Combo (+$14.00)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="checkout-card">
+            <h4>Payment Details (Demo)</h4>
+            <div class="payment-methods" id="paymentMethods">
+              <button type="button" class="pay-tab active" data-method="Card">Credit / Debit Card</button>
+              <button type="button" class="pay-tab" data-method="UPI">UPI / Instant</button>
+              <button type="button" class="pay-tab" data-method="Wallet">CinePay Wallet</button>
+            </div>
+            <div class="payment-fields" id="paymentFields">
+              <input type="text" id="checkoutName" placeholder="Cardholder Full Name" value="Alex Mercer" />
+              <input type="email" id="checkoutEmail" placeholder="E-Ticket Email Address" value="alex.mercer@cinebook.io" />
+              <input type="text" id="checkoutCard" placeholder="Card Number (Demo)" value="4532 •••• •••• 8891" />
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer-actions">
+          <button type="button" class="btn btn-outline" id="backToStep2Btn">&larr; Edit Seats</button>
+          <div class="booking-summary-mini">
+            <span>Total Payable</span>
+            <strong id="finalTotalLabel">$0.00</strong>
+          </div>
+          <button type="button" class="btn btn-gradient" id="confirmBookingBtn">Confirm &amp; Pay</button>
+        </div>
+      </div>
+
+      <!-- Step 4: Confirmed Digital Ticket -->
+      <div class="booking-step hidden" id="bookingConfirmedStep">
+        <div class="ticket-success-banner">
+          <div class="success-check">&#10003;</div>
+          <h3>Booking Confirmed!</h3>
+          <p>Your digital e-ticket is ready and saved under <strong>My Bookings</strong>.</p>
+        </div>
+        <div id="confirmedTicketPreview"></div>
+        <div class="modal-footer-actions center-actions">
+          <button type="button" class="btn btn-outline" id="closeAfterConfirmBtn">Keep Browsing</button>
+          <button type="button" class="btn btn-gradient" id="viewMyBookingsAfterBtn">Open My Bookings</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MOVIE DETAILS MODAL ==================== -->
+  <div class="modal-backdrop hidden" id="detailsModal" role="dialog" aria-modal="true" aria-labelledby="detailsTitle">
+    <div class="modal-panel details-modal-panel">
+      <button type="button" class="modal-close" id="closeDetailsModal" aria-label="Close movie details">&times;</button>
+      <div class="details-backdrop-hero" id="detailsBackdropHero"></div>
+      <div class="details-body">
+        <div class="details-poster-col">
+          <img id="detailsPosterImg" src="" alt="" />
+        </div>
+        <div class="details-info-col">
+          <div class="details-tags" id="detailsTags"></div>
+          <h2 id="detailsTitle">Movie Title</h2>
+          <p class="details-meta" id="detailsMeta"></p>
+          <p class="details-synopsis" id="detailsSynopsis"></p>
+          <div class="details-credits" id="detailsCredits"></div>
+          <div class="details-actions">
+            <button type="button" class="btn btn-gradient btn-lg" id="detailsBookBtn">Book Tickets</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LOGIN / SIGN UP MODAL ==================== -->
+  <div class="modal-backdrop hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-panel auth-modal-panel">
+      <button type="button" class="modal-close" id="closeAuthModal" aria-label="Close authentication modal">&times;</button>
+      <div class="auth-header">
+        <span class="section-kicker">CINEBOOK ACCOUNT</span>
+        <h2 id="authModalTitle">Welcome Back</h2>
+        <p>Sign in to manage bookings, earn CinePoints, and unlock VIP presales.</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-auth-mode="login">Login</button>
+        <button type="button" class="auth-tab" data-auth-mode="signup">Sign Up</button>
+      </div>
+
+      <form id="authForm" class="auth-form">
+        <div class="form-field hidden" id="authNameField">
+          <label for="authNameInput">Full Name</label>
+          <input type="text" id="authNameInput" placeholder="e.g. Alex Mercer" />
+        </div>
+        <div class="form-field">
+          <label for="authEmailInput">Email Address</label>
+          <input type="email" id="authEmailInput" placeholder="you@example.com" required />
+        </div>
+        <div class="form-field">
+          <label for="authPasswordInput">Password</label>
+          <input type="password" id="authPasswordInput" placeholder="••••••••" required minlength="4" />
+        </div>
+        <button type="submit" class="btn btn-gradient btn-full" id="authSubmitBtn">Login to CineBook</button>
+      </form>
+
+      <div class="auth-demo-row">
+        <button type="button" class="btn btn-glass btn-full" id="demoLoginBtn">Quick Demo Sign-In (Alex Mercer)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="js/movies.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
